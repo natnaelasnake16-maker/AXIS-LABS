@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXIS LABS | Build. Automate. Scale.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --navy: #0A1B3F;
+        --cyan: #00E0FF;
+        --violet: #8A2BE2;
+        --lime: #D5FF2F;
+        --bg: #FDFDFD;
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg);
+        color: var(--navy);
+        overflow-x: hidden;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Sora', sans-serif;
+      }
+      
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Premium Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(10, 27, 63, 0.02);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(10, 27, 63, 0.3);
+        border-radius: 10px;
+        border: 2px solid var(--bg);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--navy);
+      }
+      
+      /* --- Premium Glass Morphism --- */
+      
+      /* Base Glass (Light) */
+      .glass-premium {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(25px) saturate(180%);
+        -webkit-backdrop-filter: blur(25px) saturate(180%);
+        border: 1px solid rgba(10, 27, 63, 0.1); /* Visible light navy border */
+        box-shadow: 
+          0 10px 40px -10px rgba(10, 27, 63, 0.08),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      
+      .glass-premium:hover {
+        border-color: rgba(10, 27, 63, 0.15);
+        box-shadow: 0 15px 50px -10px rgba(10, 27, 63, 0.12);
+      }
+
+      /* Frosted Glass (More Transparent) */
+      .glass-frosted {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(34px) saturate(120%);
+        -webkit-backdrop-filter: blur(34px) saturate(120%);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 
+          0 8px 30px rgba(10, 27, 63, 0.05),
+          inset 0 0 20px rgba(255, 255, 255, 0.3);
+      }
+
+      /* Node Glow */
+      .node-glow {
+        box-shadow: 0 6px 30px rgba(0, 224, 255, 0.2);
+      }
+
+      /* High-Depth Card */
+      .glass-card-depth {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        border: 1px solid rgba(10, 27, 63, 0.1); /* Visible light navy border */
+        box-shadow: 
+          0 20px 50px -12px rgba(10, 27, 63, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      
+      .glass-card-depth:hover {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 
+          0 30px 60px -12px rgba(10, 27, 63, 0.15),
+          0 0 30px rgba(0, 224, 255, 0.1);
+        border-color: rgba(0, 224, 255, 0.4);
+      }
+
+      /* Navy Glass (Dark Mode Elements / Navbar Scroll) */
+      .glass-navy {
+        background: rgba(10, 27, 63, 0.85);
+        backdrop-filter: blur(30px) saturate(150%);
+        -webkit-backdrop-filter: blur(30px) saturate(150%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        color: white;
+      }
+      
+      /* Holographic Overlay */
+      .holo-overlay {
+        position: relative;
+        overflow: hidden;
+      }
+      .holo-overlay::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; width: 200%; height: 100%;
+        background: linear-gradient(115deg, transparent 40%, rgba(0, 224, 255, 0.2) 50%, transparent 60%);
+        transition: left 0.5s;
+        pointer-events: none;
+      }
+      .holo-overlay:hover::before {
+        animation: holo-sweep 0.8s ease-out forwards;
+      }
+
+      /* --- Animations --- */
+      
+      @keyframes holo-sweep {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+      }
+      .animate-float { animation: float-slow 8s ease-in-out infinite; }
+      
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(0, 224, 255, 0.0); }
+        50% { box-shadow: 0 0 30px rgba(0, 224, 255, 0.3); }
+      }
+      .animate-pulse-glow { animation: pulse-glow 3s infinite; }
+
+      @keyframes shimmer-text {
+        0% { background-position: 200% center; }
+        100% { background-position: -200% center; }
+      }
+      .text-shimmer {
+        background: linear-gradient(to right, var(--navy) 20%, var(--cyan) 40%, var(--violet) 60%, var(--navy) 80%);
+        background-size: 200% auto;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        animation: shimmer-text 6s linear infinite;
+      }
+
+      @keyframes flow-line {
+        to { stroke-dashoffset: -100; }
+      }
+      .animate-flow-line {
+        stroke-dasharray: 20 10;
+        animation: flow-line 2s linear infinite;
+      }
+      
+      @keyframes scroll-infinite {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-scroll-infinite {
+        animation: scroll-infinite 30s linear infinite;
+      }
+      .animate-scroll-infinite:hover {
+        animation-play-state: paused;
+      }
+
+      /* Utility */
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+      .delay-500 { animation-delay: 500ms; }
+      
+      .bg-grid-tech {
+        background-image: 
+          linear-gradient(rgba(10, 27, 63, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(10, 27, 63, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
